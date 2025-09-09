@@ -2,6 +2,8 @@ package com.example.boardpjt.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.data.redis.repository.configuration.EnableRedisRepositories;
 
 /**
  * JPA 설정 클래스
@@ -14,6 +16,16 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
  */
 @Configuration // Spring의 설정 클래스임을 나타냄 - Spring 컨테이너가 이 클래스를 Bean으로 등록하고 설정 정보로 활용
 @EnableJpaAuditing // JPA Auditing 기능 활성화 - 이 어노테이션이 없으면 Auditing 관련 어노테이션들이 동작하지 않음
+@EnableJpaRepositories(basePackages = "com.example.boardpjt.model.repository",
+        excludeFilters = @org.springframework.context.annotation.ComponentScan.Filter(
+                type = org.springframework.context.annotation.FilterType.ASSIGNABLE_TYPE,
+                classes = {com.example.boardpjt.model.repository.RefreshTokenRepository.class}
+        ))
+@EnableRedisRepositories(basePackages = "com.example.boardpjt.model.repository",
+        includeFilters = @org.springframework.context.annotation.ComponentScan.Filter(
+                type = org.springframework.context.annotation.FilterType.ASSIGNABLE_TYPE,
+                classes = {com.example.boardpjt.model.repository.RefreshTokenRepository.class}
+        ))
 public class JpaConfig {
 
     // === JPA Auditing 기능 설명 ===
